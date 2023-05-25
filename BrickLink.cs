@@ -46,8 +46,8 @@ namespace BrickLink
         public static string tokenx = "";
 
         // Added a new section to implmenet DB based cache
-        const string DataSource = "HomeServer.FR4G.LOCAL";       // The DB server name
-        const string InitialCatalog = "BrickLinkCache";   // The Database NAME
+        const string DataSource = "";       // The DB server name
+        const string InitialCatalog = "";   // The Database NAME
         const string DBUser = "";           // The DB username
         const string DBPassword = "";       // The DB password
 
@@ -279,7 +279,7 @@ namespace BrickLink
                         return GetSetName(setID);
                     }
                 }            
-                return setName;
+                return HttpUtility.HtmlDecode(setName);
             }
             catch (Exception ex)
             {
@@ -697,7 +697,7 @@ namespace BrickLink
                         Thread.Sleep(500);
                         return GetSetCategory(setID);
                     }
-                    return setCategory;
+                    return HttpUtility.HtmlDecode(setCategory);
                 }
             }
             catch (Exception ex)
