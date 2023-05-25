@@ -46,8 +46,8 @@ namespace BrickLink
         public static string tokenx = "";
 
         // Added a new section to implmenet DB based cache
-        const string DataSource = "";       // The DB server name
-        const string InitialCatalog = "";   // The Database NAME
+        const string DataSource = "HomeServer.FR4G.LOCAL";       // The DB server name
+        const string InitialCatalog = "BrickLinkCache";   // The Database NAME
         const string DBUser = "";           // The DB username
         const string DBPassword = "";       // The DB password
 
@@ -555,25 +555,25 @@ namespace BrickLink
                 else
                 {
                     string setInformation = GetSetInformation(brickLinkSetURL + setID + "-1", "price");
-                    if (setInformation == null)
+                    if (setInformation.Contains("(404) Not Found") || setInformation.Contains("(400) Bad Request") || setInformation == null)
                     {
                         setInformation = GetSetInformation(brickLinkSetURL + setID, "price");
                     }
-                    if (setInformation == null)
+                    if (setInformation.Contains("(404) Not Found") || setInformation.Contains("(400) Bad Request") || setInformation == null)
                     {
                         setInformation = GetSetInformation(brickLinkGearURL + setID, "price");
                     }
                     // 11-3-2022 Added this section to deal with minifigure and sets who catalog ID is not                            
-                    if (setInformation == null)
+                    if (setInformation.Contains("(404) Not Found") || setInformation.Contains("(400) Bad Request") || setInformation == null)
                     {
                         setInformation = GetSetInformation(brickLinkMiniFigURL + setID, "price");
                     }
-                    if (setInformation == null)
+                    if (setInformation.Contains("(404) Not Found") || setInformation.Contains("(400) Bad Request") || setInformation == null)
                     {
                         setInformation = GetSetInformation(brickLinkPartURL + setID, "price");
                     }
                     // 5-21-2023 Added this section to deal with old booklets
-                    if (setInformation == null)
+                    if (setInformation.Contains("(404) Not Found") || setInformation.Contains("(400) Bad Request") || setInformation == null)
                     {
                         setInformation = GetSetInformation(brickLinkBooksURL + setID, "price");
                     }
